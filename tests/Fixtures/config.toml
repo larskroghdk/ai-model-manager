@@ -1,0 +1,8 @@
+# keep
+"model" = "old" # comment
+model_reasoning_effort = "low"
+note = """
+model = "inside"
+"""
+[profiles.demo]
+model = "other"

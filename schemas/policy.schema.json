@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "selection",
+    "benchmarks",
+    "retention",
+    "candidates"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimumQuality",
+        "minimumImprovement",
+        "minimumAttemptsPerTask",
+        "maximumEvaluationAgeDays",
+        "minimumSwitchIntervalDays",
+        "minimumCategoryQuality",
+        "categoryWeights",
+        "costOptimization"
+      ],
+      "properties": {
+        "minimumQuality": {
+          "type": "integer",
+          "minimum": 85,
+          "maximum": 100
+        },
+        "minimumImprovement": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "minimumAttemptsPerTask": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 30
+        },
+        "maximumEvaluationAgeDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "minimumSwitchIntervalDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "maximumLatencyMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        },
+        "maximumCostUsd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minimumCategoryQuality": {
+          "type": "integer",
+          "minimum": 75,
+          "maximum": 100
+        },
+        "categoryWeights": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "PowerShell",
+              "Windows",
+              "Azure",
+              "VMware",
+              "IaC",
+              "Debugging",
+              "Security",
+              "Pester"
+            ]
+          },
+          "required": [
+            "PowerShell",
+            "Windows",
+            "Azure",
+            "VMware",
+            "IaC",
+            "Debugging",
+            "Security",
+            "Pester"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "costOptimization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "maximumQualityDifference",
+            "minimumSavingsPercent",
+            "maximumCategoryRegression"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "maximumQualityDifference": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minimumSavingsPercent": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 100
+            },
+            "maximumCategoryRegression": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        }
+      }
+    },
+    "benchmarks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artificialAnalysis"],
+      "properties": {
+        "artificialAnalysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "maximumCacheAgeHours"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "maximumCacheAgeHours": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8760
+            }
+          }
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reportDays", "backupDays"],
+      "properties": {
+        "reportDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "backupDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "model", "effort", "approved"],
+        "properties": {
+          "provider": {
+            "enum": ["Claude", "Codex", "Antigravity", "Copilot"]
+          },
+          "model": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{1,128}$"
+          },
+          "effort": {
+            "enum": ["low", "medium", "high", "xhigh", "max"]
+          },
+          "approved": {
+            "type": "boolean"
+          },
+          "benchmarkName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "benchmarkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96,
+            "pattern": "^[a-zA-Z0-9._+-]+$"
+          }
+        }
+      }
+    },
+    "scheduledClients": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Codex": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$"
+        },
+        "Antigravity": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$"
+        }
+      }
+    }
+  }
+}

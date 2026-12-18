@@ -1,0 +1,36 @@
+name: Bug report
+description: Report unexpected behavior in AI Model Manager.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove API keys, private paths, and account details. Never attach backups or complete agent configurations.
+        For vulnerabilities, follow the [security policy](https://github.com/larskroghdk/ps7-ai-model-manager/blob/main/.github/SECURITY.md).
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include Windows and PowerShell versions, affected agent, and commit or release.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the sanitized command and whether it ran interactively or as a scheduled task.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Describe the difference and include relevant redacted errors.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Configuration impact
+      description: Did any files change? Was restore successful?
+    validations:
+      required: false

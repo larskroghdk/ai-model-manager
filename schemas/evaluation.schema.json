@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "model",
+    "effort",
+    "suiteVersion",
+    "agentVersion",
+    "environment",
+    "mode",
+    "evaluatedUtc",
+    "verifiedInClient",
+    "attempts",
+    "suiteHash",
+    "startedUtc",
+    "psVersion",
+    "costBasis",
+    "quota"
+  ],
+  "properties": {
+    "provider": {
+      "enum": [
+        "Claude",
+        "Codex",
+        "Antigravity",
+        "Copilot"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._-]{1,128}$"
+    },
+    "effort": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "suiteVersion": {
+      "const": 2
+    },
+    "agentVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-zA-Z0-9._+-]+$"
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-zA-Z0-9._+-]+$"
+    },
+    "mode": {
+      "enum": [
+        "VSCode",
+        "CLI"
+      ]
+    },
+    "evaluatedUtc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+(\\.[0-9]+)?Z$"
+    },
+    "verifiedInClient": {
+      "type": "boolean"
+    },
+    "costUsd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "attempts": {
+      "type": "array",
+      "minItems": 144,
+      "maxItems": 1440,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task",
+          "result",
+          "latencyMs",
+          "id",
+          "taskHash"
+        ],
+        "properties": {
+          "task": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 48
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "timeout",
+              "unsafe",
+              "infrastructure"
+            ]
+          },
+          "latencyMs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600000
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "taskHash": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          }
+        }
+      }
+    },
+    "suiteHash": {
+      "type": "string",
+      "pattern": "^[A-F0-9]{64}$"
+    },
+    "startedUtc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+(\\.[0-9]+)?Z$"
+    },
+    "psVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-zA-Z0-9._+-]+$"
+    },
+    "costBasis": {
+      "enum": [
+        "meteredUSD",
+        "subscription",
+        "premiumRequests",
+        "unknown"
+      ]
+    },
+    "quota": {
+      "enum": [
+        "available",
+        "exhausted",
+        "unknown"
+      ]
+    },
+    "usageUnits": {
+      "type": "number",
+      "minimum": 0
+    },
+    "providerLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    }
+  }
+}

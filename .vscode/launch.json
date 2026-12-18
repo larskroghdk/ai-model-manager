@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AI Model Manager: Offline report",
+      "type": "PowerShell",
+      "request": "launch",
+      "script": "${workspaceFolder}/Update-AIModels.ps1",
+      "cwd": "${workspaceFolder}",
+      "args": ["-Offline"],
+      "createTemporaryIntegratedConsole": true
+    },
+    {
+      "name": "AI Model Manager: Preview Codex changes",
+      "type": "PowerShell",
+      "request": "launch",
+      "script": "${workspaceFolder}/Update-AIModels.ps1",
+      "cwd": "${workspaceFolder}",
+      "args": ["-Provider", "Codex", "-Apply", "-WhatIf"],
+      "createTemporaryIntegratedConsole": true
+    }
+  ]
+}

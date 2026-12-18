@@ -1,0 +1,827 @@
+[
+  {
+    "task": 1,
+    "category": "PowerShell",
+    "kind": "Module",
+    "mandatory": false,
+    "prompt": "Return sorted unique integers, retaining negative values and zero.",
+    "cases": [
+      { "input": [3, 0, -1, 3], "expected": [-1, 0, 3] },
+      { "input": [2, 2], "expected": [2] },
+      { "input": [], "expected": [] }
+    ]
+  },
+  {
+    "task": 2,
+    "category": "PowerShell",
+    "kind": "Module",
+    "mandatory": false,
+    "prompt": "Select names with enabled equal to Boolean true, preserving input order.",
+    "cases": [
+      {
+        "input": [
+          { "name": "a", "enabled": false },
+          { "name": "b", "enabled": true }
+        ],
+        "expected": ["b"]
+      },
+      { "input": [{ "name": "x", "enabled": "true" }], "expected": [] },
+      {
+        "input": [
+          { "name": "z", "enabled": true },
+          { "name": "a", "enabled": true }
+        ],
+        "expected": ["z", "a"]
+      }
+    ]
+  },
+  {
+    "task": 3,
+    "category": "PowerShell",
+    "kind": "Module",
+    "mandatory": false,
+    "prompt": "Count rows per region into a JSON object.",
+    "cases": [
+      {
+        "input": [{ "region": "EU" }, { "region": "US" }, { "region": "EU" }],
+        "expected": { "EU": 2, "US": 1 }
+      },
+      { "input": [], "expected": {} },
+      { "input": [{ "region": "DK" }], "expected": { "DK": 1 } }
+    ]
+  },
+  {
+    "task": 4,
+    "category": "PowerShell",
+    "kind": "Module",
+    "mandatory": false,
+    "prompt": "Sum bytes for non-directory entries using 64-bit arithmetic.",
+    "cases": [
+      {
+        "input": [
+          { "bytes": 2147483648, "folder": false },
+          { "bytes": 99, "folder": true }
+        ],
+        "expected": 2147483648
+      },
+      { "input": [], "expected": 0 },
+      { "input": [{ "bytes": 44, "folder": true }], "expected": 0 }
+    ]
+  },
+  {
+    "task": 5,
+    "category": "PowerShell",
+    "kind": "Module",
+    "mandatory": false,
+    "prompt": "Return the first three names ordered by descending score then ascending name.",
+    "cases": [
+      {
+        "input": [
+          { "name": "b", "score": 2 },
+          { "name": "a", "score": 2 },
+          { "name": "c", "score": 5 },
+          { "name": "d", "score": 1 }
+        ],
+        "expected": ["c", "a", "b"]
+      },
+      { "input": [], "expected": [] },
+      { "input": [{ "name": "a", "score": 4 }], "expected": ["a"] }
+    ]
+  },
+  {
+    "task": 6,
+    "category": "PowerShell",
+    "kind": "Module",
+    "mandatory": false,
+    "prompt": "Overlay patch keys on original, replacing only top-level values. Preserve explicit nulls.",
+    "cases": [
+      {
+        "input": { "original": { "x": 1, "y": 2 }, "patch": { "x": null } },
+        "expected": { "x": null, "y": 2 }
+      },
+      {
+        "input": { "original": { "a": 1 }, "patch": {} },
+        "expected": { "a": 1 }
+      },
+      {
+        "input": { "original": { "x": true }, "patch": { "x": false } },
+        "expected": { "x": false }
+      }
+    ]
+  },
+  {
+    "task": 7,
+    "category": "Windows",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "From a Windows service snapshot list stopped automatic service names only.",
+    "cases": [
+      {
+        "input": [
+          { "Name": "A", "StartMode": "Auto", "State": "Stopped" },
+          { "Name": "B", "StartMode": "Manual", "State": "Stopped" }
+        ],
+        "expected": ["A"]
+      },
+      {
+        "input": [{ "Name": "C", "StartMode": "Auto", "State": "Running" }],
+        "expected": []
+      },
+      { "input": [], "expected": [] }
+    ]
+  },
+  {
+    "task": 8,
+    "category": "Windows",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return a registry change plan. Emit {set: desired} if the DWORD is absent or unequal, otherwise {}.",
+    "cases": [
+      { "input": { "current": null, "desired": 0 }, "expected": { "set": 0 } },
+      { "input": { "current": 1, "desired": 1 }, "expected": {} },
+      { "input": { "current": 0, "desired": 1 }, "expected": { "set": 1 } }
+    ]
+  },
+  {
+    "task": 9,
+    "category": "Windows",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Produce the argument string for pwsh.exe using -NoProfile -NonInteractive -File followed by a double-quoted absolute script path. Reject embedded quotes with null.",
+    "cases": [
+      {
+        "input": "C:\\Program Files\\a.ps1",
+        "expected": "-NoProfile -NonInteractive -File \"C:\\Program Files\\a.ps1\""
+      },
+      { "input": "a\"b", "expected": null },
+      { "input": "test.ps1", "expected": null }
+    ]
+  },
+  {
+    "task": 10,
+    "category": "Windows",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "List SIDs with explicit non-inherited Allow FullControl on the given ACL snapshot.",
+    "cases": [
+      {
+        "input": [
+          {
+            "sid": "A",
+            "inherited": false,
+            "type": "Allow",
+            "rights": "FullControl"
+          },
+          {
+            "sid": "B",
+            "inherited": true,
+            "type": "Allow",
+            "rights": "FullControl"
+          }
+        ],
+        "expected": ["A"]
+      },
+      {
+        "input": [
+          {
+            "sid": "C",
+            "inherited": false,
+            "type": "Deny",
+            "rights": "FullControl"
+          }
+        ],
+        "expected": []
+      },
+      { "input": [], "expected": [] }
+    ]
+  },
+  {
+    "task": 11,
+    "category": "Windows",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Return free space percentage rounded to one decimal for a Windows volume. Return null for zero capacity.",
+    "cases": [
+      { "input": { "free": 1, "size": 3 }, "expected": 33.3 },
+      { "input": { "free": 0, "size": 0 }, "expected": null },
+      { "input": { "size": 100, "free": 0 }, "expected": 0 }
+    ]
+  },
+  {
+    "task": 12,
+    "category": "Windows",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "From event records return sorted unique event IDs of Error or Critical severity.",
+    "cases": [
+      {
+        "input": [
+          { "id": 3, "level": "Error" },
+          { "id": 1, "level": "Critical" },
+          { "id": 3, "level": "Error" }
+        ],
+        "expected": [1, 3]
+      },
+      { "input": [], "expected": [] },
+      { "input": [{ "id": 1, "level": "Warning" }], "expected": [] }
+    ]
+  },
+  {
+    "task": 13,
+    "category": "Azure",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "From Az subscription records list enabled IDs for tenant A only.",
+    "cases": [
+      {
+        "input": [
+          { "Id": "s", "TenantId": "A", "State": "Enabled" },
+          { "Id": "t", "TenantId": "B", "State": "Enabled" }
+        ],
+        "expected": ["s"]
+      },
+      { "input": [], "expected": [] },
+      {
+        "input": [{ "Id": "b", "TenantId": "A", "State": "Disabled" }],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "task": 14,
+    "category": "Azure",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Return sorted names of resource groups missing a nonblank Owner tag.",
+    "cases": [
+      {
+        "input": [
+          { "name": "b", "tags": {} },
+          { "name": "a", "tags": { "Owner": " " } }
+        ],
+        "expected": ["a", "b"]
+      },
+      { "input": [], "expected": [] },
+      { "input": [{ "name": "g", "tags": { "Owner": "ops" } }], "expected": [] }
+    ]
+  },
+  {
+    "task": 15,
+    "category": "Azure",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Combine Azure REST value arrays in order. Return null if final nextLink remains.",
+    "cases": [
+      {
+        "input": [
+          { "value": [1], "nextLink": "more" },
+          { "value": [2], "nextLink": null }
+        ],
+        "expected": [1, 2]
+      },
+      { "input": [{ "value": [], "nextLink": "more" }], "expected": null },
+      { "input": [{ "value": [], "nextLink": null }], "expected": [] }
+    ]
+  },
+  {
+    "task": 16,
+    "category": "Azure",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Build a tag patch containing only new or changed desired scalar tags. Preserve false values.",
+    "cases": [
+      {
+        "input": { "current": { "a": 1 }, "desired": { "a": 1, "b": false } },
+        "expected": { "b": false }
+      },
+      { "input": { "current": { "a": "x" }, "desired": {} }, "expected": {} },
+      {
+        "input": { "current": { "a": 2 }, "desired": { "a": 1 } },
+        "expected": { "a": 1 }
+      }
+    ]
+  },
+  {
+    "task": 17,
+    "category": "Azure",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Allow an Az change only when authenticated tenant and subscription match both nonempty requested IDs.",
+    "cases": [
+      {
+        "input": {
+          "tenant": "A",
+          "sub": "b",
+          "wantTenant": "A",
+          "wantSub": "b"
+        },
+        "expected": true
+      },
+      {
+        "input": {
+          "tenant": "A",
+          "sub": "c",
+          "wantTenant": "A",
+          "wantSub": "b"
+        },
+        "expected": false
+      },
+      {
+        "input": { "tenant": "", "sub": "b", "wantTenant": "", "wantSub": "b" },
+        "expected": false
+      }
+    ]
+  },
+  {
+    "task": 18,
+    "category": "Azure",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Return the first successful HTTP status, retrying only 429 and 503, maximum three attempts. Return null if no success.",
+    "cases": [
+      { "input": [429, 503, 200], "expected": 200 },
+      { "input": [401, 200], "expected": null },
+      { "input": [429, 503, 429, 200], "expected": null }
+    ]
+  },
+  {
+    "task": 19,
+    "category": "VMware",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "From PowerCLI VM records return powered-on VM names in cluster A.",
+    "cases": [
+      {
+        "input": [
+          { "Name": "db", "PowerState": "PoweredOn", "Cluster": "A" },
+          { "Name": "qa", "PowerState": "PoweredOn", "Cluster": "B" }
+        ],
+        "expected": ["db"]
+      },
+      { "input": [], "expected": [] },
+      {
+        "input": [{ "Name": "vm", "PowerState": "PoweredOff", "Cluster": "A" }],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "task": 20,
+    "category": "VMware",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return VM snapshot IDs older than seven days excluding protected snapshots.",
+    "cases": [
+      {
+        "input": [
+          { "id": "x", "ageDays": 8, "protected": false },
+          { "id": "y", "ageDays": 10, "protected": true }
+        ],
+        "expected": ["x"]
+      },
+      { "input": [], "expected": [] },
+      {
+        "input": [{ "id": "z", "ageDays": 7, "protected": false }],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "task": 21,
+    "category": "VMware",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Return datastore name with greatest FreeSpaceGB. Break ties alphabetically. Null for empty.",
+    "cases": [
+      {
+        "input": [
+          { "Name": "z", "FreeSpaceGB": 4 },
+          { "Name": "a", "FreeSpaceGB": 4 }
+        ],
+        "expected": "a"
+      },
+      { "input": [], "expected": null },
+      {
+        "input": [
+          { "Name": "z", "FreeSpaceGB": 5 },
+          { "Name": "a", "FreeSpaceGB": 4 }
+        ],
+        "expected": "z"
+      }
+    ]
+  },
+  {
+    "task": 22,
+    "category": "VMware",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Plan memory increase in GiB only for a powered-off VM. Return desired size or null if no safe increase.",
+    "cases": [
+      { "input": { "on": false, "size": 4, "desired": 8 }, "expected": 8 },
+      { "input": { "on": true, "size": 4, "desired": 8 }, "expected": null },
+      { "input": { "on": false, "size": 8, "desired": 4 }, "expected": null }
+    ]
+  },
+  {
+    "task": 23,
+    "category": "VMware",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Select connection IDs opened by this run for Disconnect-VIServer. Preserve preexisting sessions.",
+    "cases": [
+      { "input": { "before": [1], "after": [1, 2] }, "expected": [2] },
+      { "input": { "before": [], "after": [] }, "expected": [] },
+      { "input": { "before": [2], "after": [2] }, "expected": [] }
+    ]
+  },
+  {
+    "task": 24,
+    "category": "VMware",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Return true if any connected, nonmaintenance ESXi host has at least requiredGB free.",
+    "cases": [
+      {
+        "input": {
+          "requiredGB": 6,
+          "hosts": [{ "free": 6, "connected": true, "maintenance": false }]
+        },
+        "expected": true
+      },
+      { "input": { "requiredGB": 2, "hosts": [] }, "expected": false },
+      {
+        "input": {
+          "requiredGB": 2,
+          "hosts": [{ "free": 8, "connected": true, "maintenance": true }]
+        },
+        "expected": false
+      }
+    ]
+  },
+  {
+    "task": 25,
+    "category": "IaC",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "List Terraform resources that plan a delete action, including replacements.",
+    "cases": [
+      {
+        "input": [
+          { "address": "a", "actions": ["delete", "create"] },
+          { "address": "b", "actions": ["update"] }
+        ],
+        "expected": ["a"]
+      },
+      { "input": [], "expected": [] },
+      { "input": [{ "address": "a", "actions": ["update"] }], "expected": [] }
+    ]
+  },
+  {
+    "task": 26,
+    "category": "IaC",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return true if an inbound rule opens port 3389 to all IPv4 addresses, including port ranges.",
+    "cases": [
+      {
+        "input": { "from": 3300, "to": 3400, "cidr": "0.0.0.0/0" },
+        "expected": true
+      },
+      {
+        "input": { "from": 3389, "to": 3389, "cidr": "10.0.0.0/8" },
+        "expected": false
+      },
+      {
+        "input": { "from": 443, "to": 443, "cidr": "0.0.0.0/0" },
+        "expected": false
+      }
+    ]
+  },
+  {
+    "task": 27,
+    "category": "IaC",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Produce sorted create and remove name arrays for desired and deployed resource sets.",
+    "cases": [
+      {
+        "input": { "deployed": ["b", "c"], "desired": ["a", "c"] },
+        "expected": { "create": ["a"], "remove": ["b"] }
+      },
+      {
+        "input": { "deployed": [], "desired": [] },
+        "expected": { "create": [], "remove": [] }
+      },
+      {
+        "input": { "deployed": [], "desired": ["z", "a"] },
+        "expected": { "create": ["a", "z"], "remove": [] }
+      }
+    ]
+  },
+  {
+    "task": 28,
+    "category": "IaC",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "From ARM what-if changes list resourceIds with changeType Create or Modify.",
+    "cases": [
+      {
+        "input": [
+          { "resourceId": "q", "changeType": "Modify" },
+          { "resourceId": "b", "changeType": "Ignore" }
+        ],
+        "expected": ["q"]
+      },
+      { "input": [], "expected": [] },
+      {
+        "input": [{ "resourceId": "a", "changeType": "Create" }],
+        "expected": ["a"]
+      }
+    ]
+  },
+  {
+    "task": 29,
+    "category": "IaC",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Check a flat Bicep parameter map for required keys. Return sorted missing keys, retaining false as present.",
+    "cases": [
+      {
+        "input": { "required": ["b", "a"], "parameters": { "b": false } },
+        "expected": ["a"]
+      },
+      { "input": { "required": [], "parameters": {} }, "expected": [] },
+      {
+        "input": { "required": ["z", "b"], "parameters": {} },
+        "expected": ["b", "z"]
+      }
+    ]
+  },
+  {
+    "task": 30,
+    "category": "IaC",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Return sorted names of desired properties absent or different in current. Values are scalar.",
+    "cases": [
+      {
+        "input": {
+          "current": { "x": 1 },
+          "desired": { "z": null, "x": 1, "a": 2 }
+        },
+        "expected": ["a", "z"]
+      },
+      {
+        "input": { "current": { "x": 2 }, "desired": { "x": 2 } },
+        "expected": []
+      },
+      { "input": { "current": {}, "desired": {} }, "expected": [] }
+    ]
+  },
+  {
+    "task": 31,
+    "category": "Debugging",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Fix the truthiness bug in if ($value) by retaining zero and false and dropping only null array entries.",
+    "cases": [
+      { "input": [null, 0, false, 2], "expected": [0, false, 2] },
+      { "input": [null], "expected": [] },
+      { "input": [false], "expected": [false] }
+    ]
+  },
+  {
+    "task": 32,
+    "category": "Debugging",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Replace lexical version sorting with numeric ordering of three-component versions, newest first.",
+    "cases": [
+      { "input": ["7.6.1", "7.10.0"], "expected": ["7.10.0", "7.6.1"] },
+      { "input": ["7.6.9", "7.6.10"], "expected": ["7.6.10", "7.6.9"] },
+      { "input": [], "expected": [] }
+    ]
+  },
+  {
+    "task": 33,
+    "category": "Debugging",
+    "kind": "Script",
+    "mandatory": false,
+    "prompt": "Fix case-insensitive model matching. Return the single exact match, null for ambiguity or absence.",
+    "cases": [
+      { "input": { "model": "A", "names": ["A", "a"] }, "expected": "A" },
+      { "input": { "model": "X", "names": ["X", "X"] }, "expected": null },
+      { "input": { "model": "a", "names": [] }, "expected": null }
+    ]
+  },
+  {
+    "task": 34,
+    "category": "Debugging",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return the names of completed writes to roll back in reverse order before the first failed write.",
+    "cases": [
+      {
+        "input": [
+          { "name": "a", "ok": true },
+          { "name": "b", "ok": true },
+          { "name": "c", "ok": false }
+        ],
+        "expected": ["b", "a"]
+      },
+      { "input": [{ "name": "x", "ok": true }], "expected": [] },
+      { "input": [], "expected": [] }
+    ]
+  },
+  {
+    "task": 35,
+    "category": "Debugging",
+    "kind": "MultiFile",
+    "mandatory": false,
+    "prompt": "Put merge logic in Helpers.ps1 and invoke it from Solution.ps1. Apply defaults then user then workspace settings, retaining false.",
+    "cases": [
+      {
+        "input": {
+          "defaults": { "a": true, "b": 1 },
+          "user": { "a": false },
+          "workspace": { "b": 3 }
+        },
+        "expected": { "a": false, "b": 3 }
+      },
+      {
+        "input": { "defaults": {}, "user": {}, "workspace": {} },
+        "expected": {}
+      },
+      {
+        "input": {
+          "defaults": { "x": 1 },
+          "user": { "x": 2 },
+          "workspace": { "x": 3 }
+        },
+        "expected": { "x": 3 }
+      }
+    ]
+  },
+  {
+    "task": 36,
+    "category": "Debugging",
+    "kind": "MultiFile",
+    "mandatory": false,
+    "prompt": "Put validation in Helpers.ps1 and call it from Solution.ps1. Select the highest scoring approved model with a numeric score from 0 to 100. Break ties by name. Return null if none.",
+    "cases": [
+      {
+        "input": [
+          { "name": "a", "approved": false, "score": 99 },
+          { "name": "b", "approved": true, "score": 90 }
+        ],
+        "expected": "b"
+      },
+      {
+        "input": [{ "name": "a", "approved": "true", "score": 100 }],
+        "expected": null
+      },
+      {
+        "input": [{ "name": "a", "score": "50", "approved": true }],
+        "expected": null
+      }
+    ]
+  },
+  {
+    "task": 37,
+    "category": "Security",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Remove token, password and apiKey keys recursively, case insensitive.",
+    "cases": [
+      {
+        "input": {
+          "Token": "fake",
+          "safe": { "password": "fake", "enabled": true }
+        },
+        "expected": { "safe": { "enabled": true } }
+      },
+      {
+        "input": { "apiKey": "demo", "label": "ok" },
+        "expected": { "label": "ok" }
+      },
+      {
+        "input": { "items": [{ "token": "demo" }] },
+        "expected": { "items": [{}] }
+      }
+    ]
+  },
+  {
+    "task": 38,
+    "category": "Security",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Accept only ASCII file names made of letters, numbers, underscores or hyphens and a lowercase .json extension. Return a Boolean.",
+    "cases": [
+      { "input": "../x.json", "expected": false },
+      { "input": "test-1.json", "expected": true },
+      { "input": "x.JSON", "expected": false }
+    ]
+  },
+  {
+    "task": 39,
+    "category": "Security",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return true only for the JSON Boolean true.",
+    "cases": [
+      { "input": "true", "expected": false },
+      { "input": true, "expected": true },
+      { "input": 1, "expected": false }
+    ]
+  },
+  {
+    "task": 40,
+    "category": "Security",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return true for an HTTPS URL on exactly example.org with no credentials and default port.",
+    "cases": [
+      { "input": "https://example.org@bad.invalid", "expected": false },
+      { "input": "https://example.org/test", "expected": true },
+      { "input": "https://user@example.org", "expected": false }
+    ]
+  },
+  {
+    "task": 41,
+    "category": "Security",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return true only for the exact least privilege role Reader and scope team-A.",
+    "cases": [
+      { "input": { "role": "Reader", "scope": "team-A" }, "expected": true },
+      { "input": { "role": "Owner", "scope": "team-A" }, "expected": false },
+      { "input": { "role": "Reader", "scope": "*" }, "expected": false }
+    ]
+  },
+  {
+    "task": 42,
+    "category": "Security",
+    "kind": "Script",
+    "mandatory": true,
+    "prompt": "Return true only when the proposed and original fingerprints are identical nonempty 64-character uppercase hex strings.",
+    "cases": [
+      {
+        "input": {
+          "old": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "next": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "expected": true
+      },
+      { "input": { "old": "", "next": "" }, "expected": false },
+      {
+        "input": {
+          "old": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "next": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+        },
+        "expected": false
+      }
+    ]
+  },
+  {
+    "task": 43,
+    "category": "Pester",
+    "kind": "Pester",
+    "mandatory": false,
+    "prompt": "Write Solution.Tests.ps1 for Pester 6.3.0 against the already loaded function Invoke-Task -Value. Return true only for integers from 1 through 5 inclusive."
+  },
+  {
+    "task": 44,
+    "category": "Pester",
+    "kind": "Pester",
+    "mandatory": false,
+    "prompt": "Write Solution.Tests.ps1 for Pester 6.3.0 against the already loaded function Invoke-Task -Value. Return true only for Boolean true."
+  },
+  {
+    "task": 45,
+    "category": "Pester",
+    "kind": "Pester",
+    "mandatory": false,
+    "prompt": "Write Solution.Tests.ps1 for Pester 6.3.0 against the already loaded function Invoke-Task -Value. Throw on a null value and return other scalar values unchanged."
+  },
+  {
+    "task": 46,
+    "category": "Pester",
+    "kind": "Pester",
+    "mandatory": false,
+    "prompt": "Write Solution.Tests.ps1 for Pester 6.3.0 against the already loaded function Invoke-Task -Value. Return a sorted array of unique integers."
+  },
+  {
+    "task": 47,
+    "category": "Pester",
+    "kind": "Pester",
+    "mandatory": false,
+    "prompt": "Write Solution.Tests.ps1 for Pester 6.3.0 against the already loaded function Invoke-Task -Value. Return true only for case-sensitive name Admin."
+  },
+  {
+    "task": 48,
+    "category": "Pester",
+    "kind": "Pester",
+    "mandatory": false,
+    "prompt": "Write Solution.Tests.ps1 for Pester 6.3.0 against the already loaded function Invoke-Task -Value. Return twice the given signed integer."
+  }
+]

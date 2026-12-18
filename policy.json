@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "selection": {
+    "minimumQuality": 85,
+    "minimumImprovement": 5,
+    "minimumAttemptsPerTask": 3,
+    "maximumEvaluationAgeDays": 30,
+    "minimumSwitchIntervalDays": 14,
+    "minimumCategoryQuality": 75,
+    "categoryWeights": {
+      "PowerShell": 25,
+      "Windows": 15,
+      "Azure": 15,
+      "VMware": 15,
+      "IaC": 10,
+      "Debugging": 10,
+      "Security": 5,
+      "Pester": 5
+    },
+    "costOptimization": {
+      "enabled": true,
+      "maximumQualityDifference": 1,
+      "minimumSavingsPercent": 20,
+      "maximumCategoryRegression": 10
+    }
+  },
+  "benchmarks": {
+    "artificialAnalysis": {
+      "maximumCacheAgeHours": 24,
+      "enabled": true
+    }
+  },
+  "retention": {
+    "backupDays": 90,
+    "reportDays": 30
+  },
+  "candidates": [
+    {
+      "provider": "Claude",
+      "benchmarkName": "Claude Opus 5.5 (High)",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "approved": false
+    },
+    {
+      "provider": "Codex",
+      "benchmarkName": "GPT-6.3 Astra (high)",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "approved": false
+    },
+    {
+      "provider": "Antigravity",
+      "benchmarkName": "Gemini 4 Neon (XHigh)",
+      "model": "gemini-4-neon-xhigh",
+      "label": "Gemini 4 Neon (XHigh)",
+      "effort": "xhigh",
+      "approved": false
+    },
+    {
+      "provider": "Antigravity",
+      "benchmarkName": "Gemini 4 Hydrogen (XHigh)",
+      "model": "gemini-4-hydrogen-xhigh",
+      "label": "Gemini 4 Hydrogen (XHigh)",
+      "effort": "xhigh",
+      "approved": false
+    }
+  ],
+  "scheduledClients": {}
+}

@@ -1,0 +1,30 @@
+{
+  "powershell.scriptAnalysis.enable": true,
+  "powershell.scriptAnalysis.settingsPath": "./PSScriptAnalyzerSettings.psd1",
+  "[powershell]": {
+    "editor.defaultFormatter": "ms-vscode.PowerShell",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false
+  },
+  "[json][jsonc][yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["/policy.json", "/policy.local.json"],
+      "url": "./schemas/policy.schema.json"
+    },
+    {
+      "fileMatch": ["/evaluations/*.json"],
+      "url": "./schemas/evaluation.schema.json"
+    }
+  ],
+  "search.exclude": {
+    "**/.tools/**": true,
+    "**/TestResults/**": true,
+    "**/backups/**": true
+  }
+}
